@@ -80,7 +80,9 @@ const config = mainConfig.mysql;
 
 // Build paths (supports any module name)
 const tswowInstallPath = mainConfig.tswowInstallPath || path.join(__dirname, '..', '..');
-const moduleBasePath = path.join(__dirname, tswowInstallPath, 'modules', moduleName, 'datasets', 'dataset');
+// If tswowInstallPath is absolute, use it directly; otherwise join with __dirname
+const baseInstallPath = path.isAbsolute(tswowInstallPath) ? tswowInstallPath : path.join(__dirname, tswowInstallPath);
+const moduleBasePath = path.join(baseInstallPath, 'modules', moduleName, 'datasets', 'dataset');
 const dbcPath = path.join(moduleBasePath, 'dbc');
 const dbcSourcePath = path.join(moduleBasePath, 'dbc_source');
 

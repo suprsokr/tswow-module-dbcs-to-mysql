@@ -20,7 +20,9 @@ const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
 const tswowSourcePath = config.tswowSourcePath || path.join(__dirname, '..', '..', '..', 'tswow');
 
 // Path to TSWoW DBC definitions
-const tswowDbcPath = path.join(__dirname, tswowSourcePath, 'tswow-scripts', 'wotlk', 'dbc');
+// If tswowSourcePath is absolute, use it directly; otherwise join with __dirname
+const basePath = path.isAbsolute(tswowSourcePath) ? tswowSourcePath : path.join(__dirname, tswowSourcePath);
+const tswowDbcPath = path.join(basePath, 'tswow-scripts', 'wotlk', 'dbc');
 const outputPath = path.join(__dirname, 'dbc-schemas.json');
 
 function parseDbcSchema(filePath, dbcName) {

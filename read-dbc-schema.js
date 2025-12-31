@@ -40,8 +40,24 @@ if (!schema) {
     process.exit(1);
 }
 
-// Read DBC file
-const dbcSourcePath = path.join(__dirname, '..', '..', 'modules', 'default', 'datasets', 'dataset', 'dbc_source', `${dbcName}.dbc`);
+// Load config to get tswowInstallPath and module name
+const configPath = path.join(__dirname, 'config.json');
+let tswowInstallPath = path.join(__dirname, '..', '..');
+let moduleName = 'default';
+
+if (fs.existsSync(configPath)) {
+    const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
+    if (config.tswowInstallPath) {
+        tswowInstallPath = config.tswowInstallPath;
+    }
+    if (config.module) {
+        moduleName = config.module;
+    }
+}
+
+// Build DBC path - handle absolute paths correctly
+const baseInstallPath = path.isAbsolute(tswowInstallPath) ? tswowInstallPath : path.join(__dirname, tswowInstallPath);
+const dbcSourcePath = path.join(baseInstallPath, 'modules', moduleName, 'datasets', 'dataset', 'dbc_source', `${dbcName}.dbc`);
 
 if (!fs.existsSync(dbcSourcePath)) {
     console.error(`Error: DBC file not found: ${dbcSourcePath}`);
